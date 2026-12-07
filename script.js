@@ -65,9 +65,10 @@ const gameBoard = (()=>{
 
 const gameController = (()=>{
     const WINNING_COMBOS = [[0, 1, 2], [3, 4, 5], [6,7,8], [0,3,6], [1,4,7], [2,5,8], [0,4,8], [2,4,6]];
-    let players =[createPlayer("Player1", "X"), createPlayer("Player2", "O")];
+    let players =[createPlayer("Player 1", "X"), createPlayer("Player 2", "O")];
     let activePlayer = players[0];
     let isGameOver = false;
+    let winningcombo = null;
 
     const checkWinner = function(){
         const board = gameBoard.getBoard();
@@ -75,7 +76,7 @@ const gameController = (()=>{
             const [a, b, c] = comb;
             if(board[a]!==""&& board[a]===board[b] && board[a]===board[c]){
 
-                return board[a];
+                return comb;
             }
             
         }
@@ -111,6 +112,7 @@ const gameController = (()=>{
         }
         const winner = checkWinner();
         if(winner!== null){
+            winningcombo = winner;
             activePlayer.addWin();
             isGameOver= true;
             console.log(`${activePlayer.getName()} wins! Wins: ${activePlayer.getWins()}`);
@@ -133,19 +135,103 @@ const gameController = (()=>{
         gameBoard.reset();
         activePlayer=players[0];
         isGameOver=false;
+        winningcombo=null;
     }
     let getActivePlayer = ()=> activePlayer;
     let getPlayers = ()=> [...players];
     let getIsGameover = ()=> isGameOver;
+    let getWinningCombo = ()=> winningcombo;
     return{
         playTurn,
         resetGame,
         startGame,
         getActivePlayer,
         getPlayers,
-        getIsGameover
+        getIsGameover,
+        getWinningCombo
 
     }
 })();
+
+const displayController = (() => {
+    const boardScreen = document.querySelector(".board");
+    const boxes = document.querySelectorAll(".box");
+    const statusText = document.getElementById("status-text");
+    const p1Score = document.getElementById("p1-score");
+    const p2Score = document.getElementById("p2-score");
+    const player1Box = document.getElementById("player1-box");
+    const player2Box = document.getElementById("player2-box");
+    const resetBtn = document.getElementById("reset-game");
+    const newGameBtn = document.getElementById("new-game");
+    
+
+    const render = function(){
+        const board = gameBoard.getBoard();
+        const wincombo = gameController.getWinningCombo();
+        boxes.forEach((box, i) =>{
+            box.textContent =board[i];
+            box.classList.remove("x","o","win");
+            
+            if(board [i]=== "X"){
+                box.classList.add("x");
+            }
+            else if(board[i]==="O"){
+                box.classList.add("o");
+            }
+
+            if(wincombo && wincombo.includes(i)){
+                box.classList.add("win");
+            }
+            box.disabled = board[i]!=="" || gameController.getIsGameover();
+        });
+        const Players = gameController.getPlayers();
+        p1Score.textContent = Players[0].getWins();
+
+        p2Score.textContent = Players[1].getWins();
+
+        const activePlayer = gameController.getActivePlayer();
+        player1Box.classList.toggle("active",!gameController.getIsGameover() && activePlayer.getMarker() === "X");
+        
+        player2Box.classList.toggle("active",!gameController.getIsGameover() && activePlayer.getMarker() === "O");
+
+
+
+        if(wincombo){
+            statusText.textContent = `${activePlayer.getName()} wins!`
+        }
+        else if(gameController.getIsGameover()){
+            statusText.textContent = "It's a Tie!";
+        }
+        else{
+            statusText.textContent = `${activePlayer.getName()}'s turn (${activePlayer.getMarker()})`
+        }
+        resetBtn.textContent = gameController.getIsGameover() ? "Play Again" : "Restart Round";
+
+    }
+
+    boardScreen.addEventListener("click", e => {
+        const clickedBox = e.target.closest(".box");
+        if(!clickedBox){
+            return;
+        }
+        const index = Number(clickedBox.dataset.index);
+        gameController.playTurn(index);
+        render();
+    })
+
+    resetBtn.addEventListener("click", ()=>{
+        gameController.resetGame();
+        render();
+    });
+
+    newGameBtn.addEventListener("click", ()=>{
+        gameController.startGame();
+        render();
+    });
+
+    render();
+
+})();
+
 
 
