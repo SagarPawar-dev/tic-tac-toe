@@ -144,11 +144,13 @@ const gameController = (()=>{
     }
 
     const setMode = function(botMode){
+        if (vsBot === botMode) return;
         vsBot = botMode;
         startGame();
     }
 
     const setDifficulty = function(level){
+        if (difficulty === level) return;
         difficulty = level;
         resetGame();
     }
@@ -407,12 +409,21 @@ const displayController = (() => {
 
     newGameBtn.addEventListener("click", () => resetWith(() => gameController.startGame()));
 
-    modePvpBtn.addEventListener("click", () => resetWith(() => gameController.setMode(false)));
+    modePvpBtn.addEventListener("click", () => {
+        if (!gameController.getVsBot()) return;
+        resetWith(() => gameController.setMode(false));
+    });
 
-    modeBotBtn.addEventListener("click", () => resetWith(() => gameController.setMode(true)));
+    modeBotBtn.addEventListener("click", () => {
+        if (gameController.getVsBot()) return;
+        resetWith(() => gameController.setMode(true));
+    });
 
     diffBtns.forEach(btn =>{
-        btn.addEventListener("click", () => resetWith(() => gameController.setDifficulty(btn.dataset.diff)));
+        btn.addEventListener("click", () => {
+            if (btn.dataset.diff === gameController.getDifficulty()) return;
+            resetWith(() => gameController.setDifficulty(btn.dataset.diff));
+        });
     });
 
 

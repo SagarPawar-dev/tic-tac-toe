@@ -47,10 +47,11 @@ body{
 
 }
 h1{
-    font-size: 28px;
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
 }
 .mode-switch{
     display: flex;
+    flex-shrink: 0;
     border: 2px solid var(--border);
     border-radius: 6px;
     overflow: hidden;
@@ -63,6 +64,10 @@ h1{
     cursor: pointer;
     font-weight: 500;
     border: none;
+    white-space: nowrap;
+}
+.mode-btn:hover:not(.active){
+    color: var(--ink);
 }
 .mode-btn.active{
     background: var(--ink);
