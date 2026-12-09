@@ -1,6 +1,6 @@
 # Tic-Tac-Toe
 
-A clean matte-editorial Tic-Tac-Toe game built in vanilla HTML, CSS, and JavaScript for [The Odin Project](https://www.theodinproject.com/), featuring local 2-Player mode and an AI opponent with three difficulty levels.
+A clean matte-editorial Tic-Tac-Toe game built in vanilla HTML, CSS, and JavaScript for [The Odin Project](https://www.theodinproject.com/), featuring local 2-Player mode and a computer bot with three difficulty levels.
 
 **[Live Demo](https://sagarpawar-dev.github.io/tic-tac-toe/)**
 
@@ -12,7 +12,7 @@ A clean matte-editorial Tic-Tac-Toe game built in vanilla HTML, CSS, and JavaScr
 - **Three Bot Difficulties:**
   - **Easy:** Chooses randomly among open squares.
   - **Medium:** Takes immediate wins, blocks 1-move threats, prioritizes center (`4`), or picks randomly.
-  - **Hard:** Uses depth-scored Minimax to play optimally.
+  - **Hard:** Uses the depth-scored Minimax algorithm to play optimally.
 - **Clear Match Tracking:** Per-player `WINS` scoreboard, active-turn badge, winning-line highlights, round restarts, and full score resets.
 - **Turn Guards:** Disables clicks during the bot's brief thinking delay and cancels pending bot moves if you reset or switch modes mid-turn.
 
