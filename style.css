@@ -104,6 +104,17 @@ h1{
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
+.marker{
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1;
+}
+#player1-box .marker{
+    color: var(--ink);
+}
+#player2-box .marker{
+    color: var(--accent-o);
+}
 .turn-badge{
     display: none;
     margin-left: auto;
